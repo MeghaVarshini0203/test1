@@ -57,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen>
     final bool completed =
         StorageService.instance.getBool('onboarding_completed');
     Navigator.of(context).pushReplacementNamed(
-      completed ? AppRoutes.home : AppRoutes.onboarding,
+      completed ? AppRoutes.main : AppRoutes.onboarding,
     );
   }
 

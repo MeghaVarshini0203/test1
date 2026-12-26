@@ -4,69 +4,74 @@ import '../../screens/home/foundation_home_screen.dart';
 import '../../screens/home/home_screen.dart';
 import '../../screens/hub/feature_intro_screen.dart';
 import '../../screens/onboarding/onboarding_screen.dart';
+import '../../screens/shell/main_shell.dart';
 import '../../screens/splash/splash_screen.dart';
 
 class AppRoutes {
   static const String splash = '/splash';
   static const String onboarding = '/onboarding';
+  static const String main = '/main';
   static const String home = '/';
   static const String guides = '/guides';
   static const String checklist = '/checklist';
   static const String quiz = '/quiz';
+  static const String challenge = '/challenge';
+  static const String flashcards = '/flashcards';
+  static const String scenarios = '/scenarios';
+  static const String progress = '/progress';
+  static const String fraud = '/fraud';
+  static const String problems = '/problems';
+  static const String rights = '/rights';
   static const String emergency = '/emergency';
   static const String foundation = '/foundation';
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case splash:
-        return MaterialPageRoute<dynamic>(
-          builder: (_) => const SplashScreen(),
-          settings: settings,
-        );
+        return _route(const SplashScreen(), settings);
       case onboarding:
-        return MaterialPageRoute<dynamic>(
-          builder: (_) => const OnboardingScreen(),
-          settings: settings,
-        );
+        return _route(const OnboardingScreen(), settings);
+      case main:
+        return _route(const MainShell(), settings);
       case home:
-        return MaterialPageRoute<dynamic>(
-          builder: (_) => const HomeScreen(),
-          settings: settings,
-        );
+        return _route(const HomeScreen(), settings);
       case guides:
-        return MaterialPageRoute<dynamic>(
-          builder: (_) => const FeatureIntroScreen(feature: 'guides'),
-          settings: settings,
-        );
+        return _route(const FeatureIntroScreen(feature: 'guides'), settings);
       case checklist:
-        return MaterialPageRoute<dynamic>(
-          builder: (_) => const FeatureIntroScreen(feature: 'checklist'),
-          settings: settings,
-        );
+        return _route(const FeatureIntroScreen(feature: 'checklist'), settings);
       case quiz:
-        return MaterialPageRoute<dynamic>(
-          builder: (_) => const FeatureIntroScreen(feature: 'quiz'),
-          settings: settings,
-        );
+        return _route(const FeatureIntroScreen(feature: 'quiz'), settings);
+      case challenge:
+        return _route(const FeatureIntroScreen(feature: 'challenge'), settings);
+      case flashcards:
+        return _route(const FeatureIntroScreen(feature: 'flashcards'), settings);
+      case scenarios:
+        return _route(const FeatureIntroScreen(feature: 'scenarios'), settings);
+      case progress:
+        return _route(const FeatureIntroScreen(feature: 'progress'), settings);
+      case fraud:
+        return _route(const FeatureIntroScreen(feature: 'fraud'), settings);
+      case problems:
+        return _route(const FeatureIntroScreen(feature: 'problems'), settings);
+      case rights:
+        return _route(const FeatureIntroScreen(feature: 'rights'), settings);
       case emergency:
-        return MaterialPageRoute<dynamic>(
-          builder: (_) => const FeatureIntroScreen(feature: 'emergency'),
-          settings: settings,
-        );
+        return _route(const FeatureIntroScreen(feature: 'emergency'), settings);
       case foundation:
-        return MaterialPageRoute<dynamic>(
-          builder: (_) => const FoundationHomeScreen(),
-          settings: settings,
-        );
+        return _route(const FoundationHomeScreen(), settings);
       default:
-        return MaterialPageRoute<dynamic>(
-          builder: (_) => const HomeScreen(),
-          settings: settings,
-        );
+        return _route(const MainShell(), settings);
     }
   }
 
-  static Future<T?> push<T>(BuildContext context, String routeName, {Object? arguments}) {
+  static Route<dynamic> _route(Widget screen, RouteSettings settings) =>
+      MaterialPageRoute<dynamic>(builder: (_) => screen, settings: settings);
+
+  static Future<T?> push<T>(
+    BuildContext context,
+    String routeName, {
+    Object? arguments,
+  }) {
     return Navigator.of(context).pushNamed<T>(routeName, arguments: arguments);
   }
 }

@@ -41,7 +41,7 @@ void main() {
     await tester.tap(find.text('Get Started'));
     await tester.pumpAndSettle();
 
-    expect(destination, '/');
+    expect(destination, '/main');
     expect(StorageService.instance.getBool('onboarding_completed'), isTrue);
   });
 

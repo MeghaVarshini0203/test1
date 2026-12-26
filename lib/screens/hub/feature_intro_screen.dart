@@ -114,6 +114,104 @@ class FeatureIntroScreen extends StatelessWidget {
           ],
           illustration: CashoraIllustrationType.quiz,
         );
+      case 'fraud':
+        return const _FeatureInfo(
+          title: 'Fraud Awareness',
+          subtitle: 'Recognise the warning signs',
+          description:
+              'Learn how skimmers, shoulder surfers, fake helpers and '
+              'misleading messages target ATM users.',
+          points: <String>[
+            'Inspect card slots, keypads and surroundings',
+            'Never reveal your PIN or OTP to anyone',
+            'Report suspicious devices through official bank channels',
+          ],
+          illustration: CashoraIllustrationType.fraud,
+        );
+      case 'problems':
+        return const _FeatureInfo(
+          title: 'Transaction Problem Solver',
+          subtitle: 'What to do when things go wrong',
+          description:
+              'Step-by-step educational guidance for failed transactions, '
+              'retained cards and unexpected debits.',
+          points: <String>[
+            'Note the ATM location, time and error message',
+            'Preserve your receipt and transaction reference',
+            'Raise a complaint with your bank promptly',
+          ],
+          illustration: CashoraIllustrationType.atm,
+        );
+      case 'rights':
+        return const _FeatureInfo(
+          title: 'Customer Banking Rights',
+          subtitle: 'Know your rights',
+          description:
+              'Understand Indian banking customer rights for ATM failures, '
+              'unauthorised debits and complaint escalation.',
+          points: <String>[
+            'Report failed or unauthorised transactions quickly',
+            'Ask for a complaint acknowledgement reference',
+            'Verify exact rules with official RBI and bank sources',
+          ],
+          illustration: CashoraIllustrationType.rights,
+        );
+      case 'challenge':
+        return const _FeatureInfo(
+          title: 'Daily Safety Challenge',
+          subtitle: 'One habit every day',
+          description:
+              'Practise one ATM safety question and one real-world habit '
+              'each day to build lasting awareness.',
+          points: <String>[
+            'A fresh question every day',
+            'Practical safety challenge to try',
+            'Earn badges as you complete challenges',
+          ],
+          illustration: CashoraIllustrationType.checklist,
+        );
+      case 'flashcards':
+        return const _FeatureInfo(
+          title: 'Safety Flashcards',
+          subtitle: 'Quick revision',
+          description:
+              'Tap cards to reveal concise answers on ATM safety, fraud '
+              'prevention, PIN protection and customer rights.',
+          points: <String>[
+            'Flip cards for instant answers',
+            'Mark cards as learned',
+            'Revise in random order',
+          ],
+          illustration: CashoraIllustrationType.quiz,
+        );
+      case 'scenarios':
+        return const _FeatureInfo(
+          title: 'Real-Life Scenarios',
+          subtitle: 'Decide what you would do',
+          description:
+              'Work through realistic ATM situations and compare your '
+              'response with recommended safe actions.',
+          points: <String>[
+            'Choose from practical response options',
+            'Understand why one response is safest',
+            'Track completed scenarios',
+          ],
+          illustration: CashoraIllustrationType.emergency,
+        );
+      case 'progress':
+        return const _FeatureInfo(
+          title: 'Learning Progress',
+          subtitle: 'Your safety journey',
+          description:
+              'See your completed lessons, quiz scores, flashcards learned, '
+              'challenges and achievement badges in one place.',
+          points: <String>[
+            'Overall ATM Safety Score',
+            'Activity-wise statistics',
+            'Achievement badges earned',
+          ],
+          illustration: CashoraIllustrationType.shield,
+        );
       default:
         return const _FeatureInfo(
           title: 'Emergency Assistance',
