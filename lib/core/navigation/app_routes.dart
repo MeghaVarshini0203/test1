@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../screens/checklist/checklist_screen.dart';
 import '../../screens/guides/guide_detail_screen.dart';
 import '../../screens/guides/guide_list_screen.dart';
 import '../../screens/home/foundation_home_screen.dart';
@@ -46,7 +47,7 @@ class AppRoutes {
             : 'atm_basics';
         return _route(GuideDetailScreen(guideId: id), settings);
       case checklist:
-        return _route(const FeatureIntroScreen(feature: 'checklist'), settings);
+        return _route(const ChecklistScreen(), settings);
       case quiz:
         return _route(const FeatureIntroScreen(feature: 'quiz'), settings);
       case challenge:
