@@ -9,6 +9,7 @@ import '../../screens/home/home_screen.dart';
 import '../../screens/hub/feature_intro_screen.dart';
 import '../../screens/onboarding/onboarding_screen.dart';
 import '../../screens/problems/problem_solver_screen.dart';
+import '../../screens/rights/customer_rights_screen.dart';
 import '../../screens/shell/main_shell.dart';
 import '../../screens/splash/splash_screen.dart';
 
@@ -65,7 +66,7 @@ class AppRoutes {
       case problems:
         return _route(const ProblemSolverScreen(), settings);
       case rights:
-        return _route(const FeatureIntroScreen(feature: 'rights'), settings);
+        return _route(const CustomerRightsScreen(), settings);
       case emergency:
         return _route(const FeatureIntroScreen(feature: 'emergency'), settings);
       case foundation:
