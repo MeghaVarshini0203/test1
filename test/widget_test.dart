@@ -2,6 +2,7 @@ import 'package:cashora/app.dart';
 import 'package:cashora/core/state/app_settings.dart';
 import 'package:cashora/core/storage/storage_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -18,8 +19,13 @@ void main() {
     await tester.pumpWidget(CashoraApp(settings: settings));
     await tester.pumpAndSettle();
 
-    expect(find.text('Cashora'), findsWidgets);
     expect(find.text('Your Safety, Our Priority.'), findsOneWidget);
+    expect(find.text('Your ATM Safety Score'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('educational application'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('educational application'), findsOneWidget);
   });
 
