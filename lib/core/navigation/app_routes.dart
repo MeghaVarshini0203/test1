@@ -9,6 +9,7 @@ import '../../screens/home/home_screen.dart';
 import '../../screens/hub/feature_intro_screen.dart';
 import '../../screens/onboarding/onboarding_screen.dart';
 import '../../screens/problems/problem_solver_screen.dart';
+import '../../screens/quiz/quiz_screen.dart';
 import '../../screens/rights/customer_rights_screen.dart';
 import '../../screens/shell/main_shell.dart';
 import '../../screens/splash/splash_screen.dart';
@@ -52,7 +53,7 @@ class AppRoutes {
       case checklist:
         return _route(const ChecklistScreen(), settings);
       case quiz:
-        return _route(const FeatureIntroScreen(feature: 'quiz'), settings);
+        return _route(const QuizScreen(), settings);
       case challenge:
         return _route(const FeatureIntroScreen(feature: 'challenge'), settings);
       case flashcards:
