@@ -1,0 +1,30 @@
+import 'package:cashora/app.dart';
+import 'package:cashora/core/state/app_settings.dart';
+import 'package:cashora/core/storage/storage_service.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await StorageService.instance.init();
+  });
+
+  testWidgets('Cashora foundation renders app name and educational notice',
+      (WidgetTester tester) async {
+    final AppSettings settings = AppSettings()..load();
+    await tester.pumpWidget(CashoraApp(settings: settings));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Cashora'), findsWidgets);
+    expect(find.text('Your Safety, Our Priority.'), findsOneWidget);
+    expect(find.textContaining('educational application'), findsOneWidget);
+  });
+
+  test('StorageService persists and reads values', () async {
+    await StorageService.instance.setString('test_key', 'value');
+    expect(StorageService.instance.getString('test_key'), 'value');
+    await StorageService.instance.setJson('test_json', <String, dynamic>{'a': 1});
+    expect(StorageService.instance.getJson('test_json')['a'], 1);
+  });
+}
