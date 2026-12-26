@@ -14,6 +14,7 @@ class ProgressService {
   static const String _checklistsKey = 'progress_checklists';
   static const String _recentKey = 'progress_recently_viewed';
   static const String _bookmarksKey = 'progress_bookmarks';
+  static const String _casesKey = 'progress_problem_cases';
 
   final ValueNotifier<int> revision = ValueNotifier<int>(0);
 
@@ -36,6 +37,9 @@ class ProgressService {
 
   List<Map<String, dynamic>> get quizHistory =>
       StorageService.instance.getJsonList(_quizKey);
+
+  List<Map<String, dynamic>> get problemCases =>
+      StorageService.instance.getJsonList(_casesKey);
 
   Map<String, List<bool>> get checklistStates {
     final Map<String, dynamic> raw =
@@ -110,6 +114,23 @@ class ProgressService {
     _notify();
   }
 
+  Future<void> logProblemCase(String problemId, String note) async {
+    final List<Map<String, dynamic>> cases = problemCases;
+    cases.insert(
+      0,
+      <String, dynamic>{
+        'problemId': problemId,
+        'note': note,
+        'date': DateTime.now().toIso8601String(),
+      },
+    );
+    await StorageService.instance.setJsonList(
+      _casesKey,
+      cases.length > 20 ? cases.sublist(0, 20) : cases,
+    );
+    _notify();
+  }
+
   Future<void> recordView(String id) async {
     final List<String> recent = recentlyViewed;
     recent.remove(id);
@@ -178,6 +199,7 @@ class ProgressService {
       _recentKey,
       _bookmarksKey,
       'progress_checklist_states',
+      _casesKey,
     ]) {
       await StorageService.instance.remove(key);
     }

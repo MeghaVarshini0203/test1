@@ -8,6 +8,7 @@ import '../../screens/home/foundation_home_screen.dart';
 import '../../screens/home/home_screen.dart';
 import '../../screens/hub/feature_intro_screen.dart';
 import '../../screens/onboarding/onboarding_screen.dart';
+import '../../screens/problems/problem_solver_screen.dart';
 import '../../screens/shell/main_shell.dart';
 import '../../screens/splash/splash_screen.dart';
 
@@ -62,7 +63,7 @@ class AppRoutes {
       case fraud:
         return _route(const FraudAwarenessScreen(), settings);
       case problems:
-        return _route(const FeatureIntroScreen(feature: 'problems'), settings);
+        return _route(const ProblemSolverScreen(), settings);
       case rights:
         return _route(const FeatureIntroScreen(feature: 'rights'), settings);
       case emergency:
