@@ -1,8 +1,15 @@
+import 'package:cashora/core/storage/storage_service.dart';
 import 'package:cashora/screens/splash/splash_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await StorageService.instance.init();
+  });
+
   testWidgets('splash screen shows brand and auto navigates',
       (WidgetTester tester) async {
     await tester.pumpWidget(

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/storage/storage_service.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../widgets/illustrations/cashora_illustrations.dart';
 
@@ -53,7 +54,11 @@ class _SplashScreenState extends State<SplashScreen>
   void _navigate() {
     if (_navigated || !mounted) return;
     _navigated = true;
-    Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+    final bool completed =
+        StorageService.instance.getBool('onboarding_completed');
+    Navigator.of(context).pushReplacementNamed(
+      completed ? AppRoutes.home : AppRoutes.onboarding,
+    );
   }
 
   @override
