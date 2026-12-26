@@ -26,7 +26,7 @@ class CashoraApp extends StatelessWidget {
             locale: settings.locale,
             supportedLocales: const <Locale>[Locale('en'), Locale('ta')],
             onGenerateRoute: AppRoutes.generateRoute,
-            initialRoute: AppRoutes.home,
+            initialRoute: AppRoutes.splash,
           );
         },
       ),
