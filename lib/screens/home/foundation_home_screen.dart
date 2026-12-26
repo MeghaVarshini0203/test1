@@ -2,6 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/utils/context_extensions.dart';
+import '../../widgets/cashora_button.dart';
+import '../../widgets/cashora_card.dart';
+import '../../widgets/cashora_gradient_header.dart';
+import '../../widgets/illustrations/cashora_illustrations.dart';
+import '../../widgets/section_header.dart';
 
 class FoundationHomeScreen extends StatelessWidget {
   const FoundationHomeScreen({super.key});
@@ -12,94 +19,83 @@ class FoundationHomeScreen extends StatelessWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: <Widget>[
-          SliverAppBar(
-            expandedHeight: 260,
-            floating: false,
-            pinned: false,
-            flexibleSpace: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: AppColors.heroGradient,
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+          SliverToBoxAdapter(
+            child: CashoraGradientHeader(
+              title: AppConstants.appName,
+              subtitle: AppConstants.tagline,
+              height: 240,
+              illustration: const CashoraIllustration(
+                type: CashoraIllustrationType.shield,
+                size: 104,
               ),
-              child: SafeArea(
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: AppColors.white.withValues(alpha: 0.12),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.shield_rounded,
-                          size: 64,
-                          color: AppColors.tealLight,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        AppConstants.appName,
-                        style: theme.textTheme.headlineLarge?.copyWith(
-                          color: AppColors.white,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        AppConstants.tagline,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: AppColors.lightBlue,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              trailing: const StatusPill(
+                label: 'ATM Safety Guide',
+                icon: Icons.verified_user_rounded,
+                color: AppColors.tealLight,
               ),
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(AppSpacing.pageHorizontal),
             sliver: SliverList(
               delegate: SliverChildListDelegate(<Widget>[
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          'Cashora - ATM Safety Guide',
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          AppConstants.educationalNotice,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.78),
-                            height: 1.5,
-                          ),
-                        ),
-                      ],
-                    ),
+                const SizedBox(height: AppSpacing.lg),
+                CashoraCard(
+                  tone: CashoraCardTone.sky,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text('Learn Safely', style: theme.textTheme.titleLarge),
+                      const SizedBox(height: 8),
+                      Text(
+                        AppConstants.educationalNotice,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: 16),
+                      CashoraButton(
+                        label: 'Explore Safety Basics',
+                        icon: Icons.arrow_forward_rounded,
+                        expand: true,
+                        onPressed: () => context.showSnack('Safety guides are coming next'),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: <Widget>[
-                    _featureChip(context, Icons.menu_book_rounded, 'Safety Guides'),
-                    _featureChip(context, Icons.gpp_good_rounded, 'Fraud Awareness'),
-                    _featureChip(context, Icons.quiz_rounded, 'Quiz & Practice'),
-                    _featureChip(context, Icons.assignment_rounded, 'Checklists'),
+                const SizedBox(height: AppSpacing.xxl),
+                const SectionHeader(
+                  title: 'Design System Ready',
+                  subtitle: 'Material Design 3 • Navy, Teal & Light Blue',
+                  icon: Icons.palette_rounded,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 1.15,
+                  children: const <Widget>[
+                    _DesignTile(
+                      icon: Icons.menu_book_rounded,
+                      label: 'Safety Guides',
+                      type: CashoraIllustrationType.atm,
+                    ),
+                    _DesignTile(
+                      icon: Icons.gpp_maybe_rounded,
+                      label: 'Fraud Awareness',
+                      type: CashoraIllustrationType.fraud,
+                    ),
+                    _DesignTile(
+                      icon: Icons.fact_check_rounded,
+                      label: 'Checklists',
+                      type: CashoraIllustrationType.checklist,
+                    ),
+                    _DesignTile(
+                      icon: Icons.quiz_rounded,
+                      label: 'Quiz & Practice',
+                      type: CashoraIllustrationType.quiz,
+                    ),
                   ],
                 ),
               ]),
@@ -109,22 +105,35 @@ class FoundationHomeScreen extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _featureChip(BuildContext context, IconData icon, String label) {
-    final ThemeData theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.divider),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+class _DesignTile extends StatelessWidget {
+  const _DesignTile({
+    required this.icon,
+    required this.label,
+    required this.type,
+  });
+
+  final IconData icon;
+  final String label;
+  final CashoraIllustrationType type;
+
+  @override
+  Widget build(BuildContext context) {
+    return CashoraCard(
+      onTap: () => context.showSnack(label),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Icon(icon, color: AppColors.teal, size: 20),
-          const SizedBox(width: 8),
-          Text(label, style: theme.textTheme.labelLarge),
+          Row(
+            children: <Widget>[
+              Icon(icon, color: AppColors.teal, size: 20),
+              const Spacer(),
+              CashoraIllustration(type: type, size: 44),
+            ],
+          ),
+          const Spacer(),
+          Text(label, style: Theme.of(context).textTheme.titleSmall),
         ],
       ),
     );

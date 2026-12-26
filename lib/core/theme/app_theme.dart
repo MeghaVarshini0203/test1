@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'app_spacing.dart';
+import 'app_typography.dart';
 
 class AppTheme {
   static ThemeData light() => _build(Brightness.light);
@@ -24,6 +26,10 @@ class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
+      textTheme: AppTypography.textTheme().apply(
+        bodyColor: scheme.onSurface,
+        displayColor: scheme.onSurface,
+      ),
       scaffoldBackgroundColor: isDark ? const Color(0xFF091827) : AppColors.skyPale,
       appBarTheme: AppBarTheme(
         backgroundColor: isDark ? const Color(0xFF091827) : AppColors.skyPale,
@@ -41,7 +47,7 @@ class AppTheme {
         color: scheme.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSpacing.radiusLg)),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: isDark ? const Color(0xFF0F2136) : AppColors.white,
