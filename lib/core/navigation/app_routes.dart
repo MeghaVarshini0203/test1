@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../screens/checklist/checklist_screen.dart';
 import '../../screens/guides/guide_detail_screen.dart';
+import '../../screens/fraud/fraud_awareness_screen.dart';
 import '../../screens/guides/guide_list_screen.dart';
 import '../../screens/home/foundation_home_screen.dart';
 import '../../screens/home/home_screen.dart';
@@ -59,7 +60,7 @@ class AppRoutes {
       case progress:
         return _route(const FeatureIntroScreen(feature: 'progress'), settings);
       case fraud:
-        return _route(const FeatureIntroScreen(feature: 'fraud'), settings);
+        return _route(const FraudAwarenessScreen(), settings);
       case problems:
         return _route(const FeatureIntroScreen(feature: 'problems'), settings);
       case rights:
