@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../screens/challenge/daily_challenge_screen.dart';
 import '../../screens/checklist/checklist_screen.dart';
 import '../../screens/guides/guide_detail_screen.dart';
 import '../../screens/fraud/fraud_awareness_screen.dart';
@@ -55,7 +56,7 @@ class AppRoutes {
       case quiz:
         return _route(const QuizScreen(), settings);
       case challenge:
-        return _route(const FeatureIntroScreen(feature: 'challenge'), settings);
+        return _route(const DailyChallengeScreen(), settings);
       case flashcards:
         return _route(const FeatureIntroScreen(feature: 'flashcards'), settings);
       case scenarios:
