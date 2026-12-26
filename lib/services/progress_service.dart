@@ -19,7 +19,8 @@ class ProgressService {
 
   void _notify() => revision.value++;
 
-  List<String> _list(String key) => StorageService.instance.getStringList(key);
+  List<String> _list(String key) =>
+      List<String>.of(StorageService.instance.getStringList(key));
 
   Future<void> _saveList(String key, List<String> value) async {
     await StorageService.instance.setStringList(key, value);

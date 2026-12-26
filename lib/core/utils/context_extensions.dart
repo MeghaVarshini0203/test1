@@ -10,6 +10,9 @@ extension CashoraContext on BuildContext {
 
   String tr(String key, [String? fallback]) => translate(this, key, fallback);
 
+  String loc(String id, String english) =>
+      localizedText(this, id, english);
+
   Future<T?> push<T>(String routeName, {Object? arguments}) =>
       Navigator.of(this).pushNamed<T>(routeName, arguments: arguments);
 

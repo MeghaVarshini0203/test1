@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../screens/guides/guide_detail_screen.dart';
+import '../../screens/guides/guide_list_screen.dart';
 import '../../screens/home/foundation_home_screen.dart';
 import '../../screens/home/home_screen.dart';
 import '../../screens/hub/feature_intro_screen.dart';
@@ -13,6 +15,7 @@ class AppRoutes {
   static const String main = '/main';
   static const String home = '/';
   static const String guides = '/guides';
+  static const String guideDetail = '/guide_detail';
   static const String checklist = '/checklist';
   static const String quiz = '/quiz';
   static const String challenge = '/challenge';
@@ -36,7 +39,12 @@ class AppRoutes {
       case home:
         return _route(const HomeScreen(), settings);
       case guides:
-        return _route(const FeatureIntroScreen(feature: 'guides'), settings);
+        return _route(const GuideListScreen(), settings);
+      case guideDetail:
+        final String id = settings.arguments is String
+            ? settings.arguments as String
+            : 'atm_basics';
+        return _route(GuideDetailScreen(guideId: id), settings);
       case checklist:
         return _route(const FeatureIntroScreen(feature: 'checklist'), settings);
       case quiz:

@@ -5,6 +5,7 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/context_extensions.dart';
+import '../../data/content/guide_content.dart';
 import '../../data/daily_safety_content.dart';
 import '../../services/progress_service.dart';
 import '../../widgets/cashora_card.dart';
@@ -448,23 +449,31 @@ class _RecentlyViewedCard extends StatelessWidget {
       );
     }
     return CashoraCard(
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
       child: Column(
         children: recent.take(4).map((String id) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(
-              children: <Widget>[
-                const Icon(Icons.article_outlined,
-                    size: 18, color: AppColors.teal),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    _labelFor(id),
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
+          return Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => context.push(AppRoutes.guideDetail, arguments: id),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  children: <Widget>[
+                    const Icon(Icons.article_outlined,
+                        size: 18, color: AppColors.teal),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        context.loc(id, _labelFor(id)),
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right_rounded, size: 18),
+                  ],
                 ),
-                const Icon(Icons.chevron_right_rounded, size: 18),
-              ],
+              ),
             ),
           );
         }).toList(),
@@ -472,19 +481,8 @@ class _RecentlyViewedCard extends StatelessWidget {
     );
   }
 
-  String _labelFor(String id) {
-    final Map<String, String> labels = <String, String>{
-      'atm_basics': 'ATM Safety Basics',
-      'safe_atm': 'Choosing a Safe ATM',
-      'surroundings': 'Checking Your Surroundings',
-      'pin_privacy': 'Protecting PIN Privacy',
-      'card_handling': 'Safe Card Handling',
-      'secure_usage': 'Secure ATM Usage',
-      'transaction_precautions': 'Transaction Precautions',
-      'receipt_safety': 'Receipt Safety',
-    };
-    return labels[id] ?? id.replaceAll('_', ' ');
-  }
+  String _labelFor(String id) =>
+      GuideContent.byId(id)?.title ?? id.replaceAll('_', ' ');
 }
 
 class _QuizShortcutCard extends StatelessWidget {

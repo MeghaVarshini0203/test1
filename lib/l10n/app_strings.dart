@@ -15,4 +15,14 @@ String tr(BuildContext context, String key, [String? fallback]) {
   return _english[key] ?? fallback ?? key;
 }
 
-Map<String, String> tamilStrings = const <String, String>{};
+Map<String, String> tamilStrings = <String, String>{};
+
+Map<String, String> contentTamilStrings = <String, String>{};
+
+String localizedText(BuildContext context, String id, String english) {
+  final Locale locale = Localizations.maybeLocaleOf(context) ?? const Locale('en');
+  if (locale.languageCode == 'ta') {
+    return contentTamilStrings[id] ?? english;
+  }
+  return english;
+}
